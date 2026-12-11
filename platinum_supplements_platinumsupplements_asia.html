@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platinum Supplements — Platinumsupplements.asia</title>
+  <!-- Tải Tailwind CSS để xây dựng giao diện responsive hiện đại -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tải phông chữ Inter hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tải Lucide Icons cho các biểu tượng giao diện -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111114',
+            card: '#18181b',
+            ember: '#f97316',
+            emberDark: '#ea580c',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Tùy chỉnh thanh cuộn và hiệu ứng nền cao cấp */
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    /* Thanh cuộn tinh tế cho bảng & modal */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111114;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f97316;
+    }
+    /* Hiệu ứng phát sáng nhẹ cho nút chính */
+    .btn-ember-glow {
+      box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.35), 0 4px 10px -2px rgba(234, 88, 12, 0.25);
+    }
+    .btn-ember-glow:hover {
+      box-shadow: 0 14px 30px -5px rgba(249, 115, 22, 0.5), 0 6px 14px -2px rgba(234, 88, 12, 0.35);
+    }
+    /* Hiệu ứng xuất hiện mượt mà */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-200">
+
+  <!-- ==================== 1. THANH ĐIỀU HƯỚNG (HEADER) ==================== -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- LOGO: "Platinum" đậm chính + "supplements" kích thước xấp xỉ 2:3 của "Platinum" -->
+      <a href="#top" class="group flex items-center gap-2.5 focus:outline-none">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/20 transition-transform duration-200 group-hover:scale-105">
+          <i data-lucide="dumbbell" class="h-5 w-5 stroke-[2.3]"></i>
+        </div>
+        <div class="flex items-baseline leading-none select-none">
+          <span class="text-xl sm:text-2xl font-black tracking-tight text-white">Platinum</span>
+          <span class="ml-1.5 text-[13.5px] sm:text-[16px] font-semibold tracking-tight text-orange-500">supplements</span>
+        </div>
+      </a>
+
+      <!-- Liên kết điều hướng chính -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#san-pham" class="transition-colors hover:text-orange-400">Sản phẩm</a>
+        <a href="#uu-dai" class="transition-colors hover:text-orange-400">Ưu đãi</a>
+        <a href="#lien-he" class="transition-colors hover:text-orange-400">Liên hệ</a>
+        <button id="navAdminBtn" onclick="openAdminOrLogin()" class="hidden items-center gap-1.5 rounded-lg border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-300 transition hover:bg-orange-500/20">
+          <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+          <span>Quản trị</span>
+        </button>
+      </nav>
+
+      <!-- Khu vực nút Đăng nhập / Tài khoản & Giỏ hàng -->
+      <div class="flex items-center gap-2.5">
+        <div id="authHeaderBadge" class="hidden sm:flex items-center gap-2"></div>
+
+        <button id="mobileAdminBtn" onclick="openAdminOrLogin()" class="hidden md:hidden items-center gap-1 rounded-xl border border-orange-500/40 bg-orange-500/10 px-2.5 py-2 text-xs font-semibold text-orange-300">
+          <i data-lucide="shield-check" class="h-4 w-4"></i>
+        </button>
+
+        <button onclick="openLoginModal()" class="flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#141418] px-3 py-2 text-xs sm:text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800/80">
+          <i data-lucide="user" class="h-4 w-4 text-orange-400"></i>
+          <span id="loginBtnLabel">Đăng nhập</span>
+        </button>
+
+        <button onclick="openCartModal()" class="relative flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#18181b] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:border-orange-500/50 hover:bg-zinc-800">
+          <i data-lucide="shopping-bag" class="h-4 w-4 text-orange-500"></i>
+          <span>Giỏ hàng</span>
+          <span id="cartCountBadge" class="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-orange-500 px-1.5 text-[11px] font-bold text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden border-b border-zinc-900 bg-[#09090b]">
+    <!-- Lớp nền hình ảnh & gradient tối sang trọng -->
+    <div class="pointer-events-none absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80"
+        onerror="this.src='https://placehold.co/1800x900/111114/f97316?text=Platinum+Supplements'"
+        alt="Platinum Supplements Gym Hero"
+        class="h-full w-full object-cover object-center opacity-30 mix-blend-luminosity"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/85 to-[#09090b]/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-[#09090b]/60"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div class="max-w-2xl">
+        <!-- Huy hiệu mã khuyến mãi nổi bật -->
+        <div id="heroPromoBadge" class="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-orange-300 backdrop-blur-sm">
+          <i data-lucide="zap" class="h-4 w-4 text-orange-400 fill-orange-400"></i>
+          <span>Nhập mã <strong>PLATINUM10</strong> - giảm 10% đơn đầu tiên</span>
+        </div>
+
+        <!-- Tiêu đề lớn -->
+        <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
+          Nâng tầm <span class="text-orange-500">vóc dáng</span> của bạn
+        </h1>
+
+        <!-- Đoạn mô tả -->
+        <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-300">
+          Supplement chính hãng 100% - Whey, Mass, Creatine, Pre-Workout tại <strong>Platinumsupplements.asia</strong>.
+          Giao hàng toàn quốc, kiểm tra hàng trước khi thanh toán.
+        </p>
+
+        <!-- Hai nút hành động chính: Mua ngay -> và Xem giỏ hàng -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <button onclick="openBuyNowModal()" class="btn-ember-glow inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white transition hover:from-orange-400 hover:to-orange-600 active:scale-[0.99]">
+            <span>Mua ngay</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+
+          <button onclick="openCartModal()" class="inline-flex items-center gap-2 rounded-xl border border-zinc-700/90 bg-[#18181b]/90 px-6 py-3.5 text-sm sm:text-base font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800">
+            <span>Xem giỏ hàng</span>
+          </button>
+        </div>
+
+        <!-- Hai huy hiệu cam kết nhanh dưới nút CTA -->
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm text-zinc-300">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="h-4 w-4 text-orange-500"></i>
+            <span>Chính hãng, hiệu lực hóa đơn</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="truck" class="h-4 w-4 text-orange-500"></i>
+            <span>Giao hàng nhanh nội thành 4h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. DẢI 4 THẺ CAM KẾT TRUST STRIP ==================== -->
+  <section class="mx-auto max-w-7xl px-4 pt-10 pb-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <i data-lucide="package-check" class="h-5 w-5"></i>
+        </div>
+        <h3 class="text-sm font-bold text-white">Cam kết chính hãng</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          100% sản phẩm nhập khẩu, đủ tem nhãn, hóa đơn điện tử và đối soát minh bạch.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <i data-lucide="zap" class="h-5 w-5"></i>
+        </div>
+        <h3 class="text-sm font-bold text-white">Giao hàng nhanh nội thành 4h</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          Giao nhanh 4h nội thành, tỉnh khác 2-4 ngày. Hỗ trợ QR ngân hàng, thẻ &amp; PayPal.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <i data-lucide="badge-percent" class="h-5 w-5"></i>
+        </div>
+        <h3 class="text-sm font-bold text-white">Giá tốt mỗi ngày</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          Ưu đãi mã giảm giá theo % hoặc số tiền trực tiếp, cập nhật tỷ giá USD tự động mỗi 60s.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <i data-lucide="headphones" class="h-5 w-5"></i>
+        </div>
+        <h3 class="text-sm font-bold text-white">Tư vấn 1-1</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          Đội ngũ quản trị &amp; hỗ trợ Platinum Supplements tư vấn liều dùng chuẩn mục tiêu tập luyện.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SẢN PHẨM NỔI BẬT & BỘ LỌC ==================== -->
+  <section id="san-pham" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Sản phẩm nổi bật</h2>
+        <p class="mt-1 text-sm text-zinc-400">Chọn đúng supplement cho mục tiêu của bạn — sắp xếp tự động từ giá thấp đến cao.</p>
+      </div>
+
+      <!-- Thanh điều khiển sắp xếp giá & tỷ giá PayPal 60s -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#141418] px-3 py-2 text-xs text-zinc-300">
+          <i data-lucide="arrow-up-down" class="h-3.5 w-3.5 text-orange-500"></i>
+          <label for="sortPriceSelect" class="font-medium text-zinc-400">Sắp xếp:</label>
+          <select id="sortPriceSelect" onchange="renderProducts()" class="bg-transparent font-semibold text-white focus:outline-none">
+            <option value="asc" class="bg-zinc-900" selected>Giá: Thấp đến cao</option>
+            <option value="desc" class="bg-zinc-900">Giá: Cao đến thấp</option>
+          </select>
+        </div>
+
+        <!-- Hiển thị tỷ giá USD tự động làm mới mỗi 60s -->
+        <div class="flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#141418] px-3 py-2 text-xs">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-zinc-400">USD/PayPal:</span>
+          <span id="liveRateText" class="font-bold text-orange-400">25.450đ</span>
+          <span id="rateCountdownBadge" class="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">60s</span>
+          <button onclick="refreshExchangeRate(true)" title="Cập nhật tỷ giá ngay" class="text-zinc-400 hover:text-white">
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Các nút lọc danh mục -->
+    <div id="categoryFilterBar" class="mt-6 flex flex-wrap items-center gap-2">
+      <!-- Render tự động qua JS -->
+    </div>
+
+    <!-- Lưới hiển thị sản phẩm -->
+    <div id="productGrid" class="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <!-- Render tự động qua JS -->
+    </div>
+  </section>
+
+  <!-- ==================== 5. BẢNG MÃ KHUYẾN MÃI & ƯU ĐÃI ==================== -->
+  <section id="uu-dai" class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-zinc-800/90 bg-[#111114] p-6 sm:p-8">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-400">
+            <i data-lucide="ticket" class="h-3.5 w-3.5"></i>
+            Chương trình khuyến mãi
+          </span>
+          <h2 class="mt-2 text-xl sm:text-2xl font-extrabold text-white">Mã giảm giá đang áp dụng</h2>
+          <p class="text-xs sm:text-sm text-zinc-400">Áp dụng trực tiếp ở bước đầu tiên của <strong>Mua ngay</strong> hoặc <strong>Thanh toán</strong>.</p>
+        </div>
+      </div>
+
+      <div id="publicPromoList" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Render tự động từ dữ liệu Promo -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ĐỘI NGŨ HỖ TRỢ, QUẢN TRỊ VIÊN & ĐỊA CHỈ ==================== -->
+  <section id="lien-he" class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Cột trái: Đội ngũ hỗ trợ & Quản trị viên + Xếp hạng thành viên -->
+      <div class="lg:col-span-7 rounded-3xl border border-zinc-800/90 bg-[#111114] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Đội ngũ hỗ trợ &amp; Quản trị viên</h2>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-400">Liên hệ trực tiếp các thành viên phụ trách hoặc xếp hạng thành viên Platinum.</p>
+          </div>
+          <button onclick="openContactTeamModal()" class="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition hover:bg-orange-600">
+            <i data-lucide="mail" class="h-4 w-4"></i>
+            <span>Liên hệ đội ngũ</span>
+          </button>
+        </div>
+
+        <div id="publicMembersGrid" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <!-- Render tự động từ danh sách thành viên -->
+        </div>
+      </div>
+
+      <!-- Cột phải: Hệ thống địa chỉ cửa hàng & Kho giao nhanh 4h -->
+      <div class="lg:col-span-5 rounded-3xl border border-zinc-800/90 bg-[#111114] p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Hệ thống địa chỉ &amp; Giao 4h</h2>
+        <p class="mt-1 text-xs sm:text-sm text-zinc-400">Trụ sở chính &amp; các điểm hỗ trợ giao nhanh nội thành 4h.</p>
+
+        <div id="publicAddressesList" class="mt-5 space-y-3.5">
+          <!-- Render tự động từ danh sách địa chỉ -->
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-zinc-800 bg-[#18181b] p-4 text-xs text-zinc-300 space-y-1.5">
+          <div class="flex items-center gap-2 font-semibold text-orange-400">
+            <i data-lucide="phone-call" class="h-4 w-4"></i>
+            <span>Hotline: +840833950899</span>
+          </div>
+          <div class="flex items-center gap-2 text-zinc-400">
+            <i data-lucide="at-sign" class="h-4 w-4 text-zinc-500"></i>
+            <span>Email: lienhe@platinumsupplements.asia</span>
+          </div>
+          <div class="flex items-center gap-2 text-zinc-400">
+            <i data-lucide="globe" class="h-4 w-4 text-zinc-500"></i>
+            <span>Website: Platinumsupplements.asia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER (BỐ CỤC 4 CỘT CHUẨN) ==================== -->
+  <footer class="border-t border-zinc-800/90 bg-[#0c0c0f]">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Cột 1: Logo & giới thiệu -->
+        <div class="lg:col-span-2">
+          <a href="#top" class="inline-flex items-center gap-2.5">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white">
+              <i data-lucide="dumbbell" class="h-4 w-4 stroke-[2.3]"></i>
+            </div>
+            <div class="flex items-baseline leading-none select-none">
+              <span class="text-xl font-black tracking-tight text-white">Platinum</span>
+              <span class="ml-1.5 text-[13.5px] font-semibold tracking-tight text-orange-500">supplements</span>
+            </div>
+          </a>
+          <p class="mt-4 max-w-md text-xs sm:text-sm leading-relaxed text-zinc-400">
+            Nhà phân phối supplement thể hình chính hãng hàng đầu tại <strong>Platinumsupplements.asia</strong>.
+            Đồng hành cùng bạn trên hành trình chinh phục vóc dáng với cam kết minh bạch hóa đơn &amp; giao hàng nhanh nội thành 4h.
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <button onclick="openContactTeamModal()" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-[#141418] text-zinc-300 transition hover:border-orange-500 hover:text-orange-400" title="Gửi email hỗ trợ">
+              <i data-lucide="mail" class="h-4 w-4"></i>
+            </button>
+            <button onclick="openChatbot(true)" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-[#141418] text-zinc-300 transition hover:border-orange-500 hover:text-orange-400" title="Chat trực tuyến">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+            </button>
+            <button onclick="openAdminOrLogin()" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-[#141418] text-zinc-300 transition hover:border-orange-500 hover:text-orange-400" title="Cổng quản trị & thành viên">
+              <i data-lucide="shield" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột 2: Hỗ trợ khách hàng -->
+        <div>
+          <h4 class="text-sm font-bold text-white">Hỗ trợ khách hàng</h4>
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-zinc-400">
+            <li><button onclick="showInfoModal('Chính sách đổi trả', 'Đổi trả miễn phí trong 7 ngày nếu sản phẩm lỗi từ nhà sản xuất, sai mẫu hoặc hư hại trong quá trình vận chuyển. Vui lòng giữ nguyên tem niêm phong và hóa đơn từ Platinumsupplements.asia.')" class="hover:text-orange-400 transition">Chính sách đổi trả</button></li>
+            <li><button onclick="showInfoModal('Chính sách giao hàng', 'Giao hàng nhanh nội thành 4h từ hệ thống kho Platinum Supplements. Các tỉnh thành khác giao từ 2-4 ngày làm việc. Được kiểm tra hàng trước khi thanh toán.')" class="hover:text-orange-400 transition">Chính sách giao hàng</button></li>
+            <li><button onclick="showInfoModal('Hướng dẫn thanh toán', 'Hỗ trợ Chuyển khoản Ngân hàng QR Code, Số tài khoản ngân hàng, Thẻ tín dụng/ghi nợ quốc tế và PayPal chính thức (Nguyentheduong11113333@gmail.com / @MAC11113333) với tỷ giá USD tự động cập nhật mỗi 60 giây.')" class="hover:text-orange-400 transition">Hướng dẫn thanh toán</button></li>
+            <li><a href="#uu-dai" class="hover:text-orange-400 transition">Chương trình khuyến mãi</a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Liên hệ -->
+        <div>
+          <h4 class="text-sm font-bold text-white">Liên hệ</h4>
+          <ul id="footerContactList" class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-400">
+            <!-- Render động địa chỉ mặc định & thông tin liên hệ -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-zinc-900 pt-6 text-xs text-zinc-500 sm:flex-row">
+        <p>© 2026 Platinum Supplements — Platinumsupplements.asia. All rights reserved.</p>
+        <p>Hotline: +840833950899 • Email: lienhe@platinumsupplements.asia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. CHATBOT TƯ VẤN TRỰC TUYẾN (FLOATING WIDGET) ==================== -->
+  <div id="chatbotContainer" class="fixed bottom-5 right-5 z-40">
+    <!-- Nút mở Chatbot -->
+    <button id="chatbotToggleBtn" onclick="openChatbot(true)" class="btn-ember-glow flex items-center gap-2.5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-3 text-xs sm:text-sm font-bold text-white transition hover:scale-105">
+      <i data-lucide="bot" class="h-5 w-5"></i>
+      <span>Chat Platinum AI</span>
+    </button>
+
+    <!-- Cửa sổ Chatbot -->
+    <div id="chatbotWindow" class="hidden w-[92vw] max-w-sm overflow-hidden rounded-2xl border border-zinc-800 bg-[#111114] shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between border-b border-zinc-800 bg-[#18181b] px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500/20 text-orange-400">
+            <i data-lucide="bot" class="h-4 w-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">Trợ lý Platinum Supplements</p>
+            <p class="text-[11px] text-emerald-400 flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Hỗ trợ 24/7 • Giao nhanh 4h
+            </p>
+          </div>
+        </div>
+        <button onclick="openChatbot(false)" class="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <!-- Gợi ý câu hỏi nhanh -->
+      <div class="flex flex-wrap gap-1.5 border-b border-zinc-800/80 bg-[#141418] px-3 py-2">
+        <button onclick="sendQuickChat('Tư vấn Whey tăng cơ & giảm mỡ')" class="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-orange-500 hover:text-orange-300">Whey tăng cơ</button>
+        <button onclick="sendQuickChat('Giao hàng nội thành 4h thế nào?')" class="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-orange-500 hover:text-orange-300">Giao nhanh 4h</button>
+        <button onclick="sendQuickChat('Thanh toán PayPal & QR ngân hàng')" class="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-orange-500 hover:text-orange-300">PayPal &amp; QR</button>
+      </div>
+
+      <!-- Khung tin nhắn -->
+      <div id="chatbotMessages" class="h-72 space-y-3 overflow-y-auto p-3.5 text-xs">
+        <!-- Render tự động -->
+      </div>
+
+      <!-- Ô nhập tin nhắn -->
+      <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 border-t border-zinc-800 bg-[#18181b] p-2.5">
+        <input id="chatbotInput" type="text" required placeholder="Nhập câu hỏi cho Platinum..." class="flex-1 rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:border-orange-500 focus:outline-none" />
+        <button type="submit" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white transition hover:bg-orange-600">
+          <i data-lucide="send" class="h-4 w-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CHUNG (CART, BUY NOW / CHECKOUT, LOGIN, ADMIN, PRODUCT EDIT, CONTACT) ==================== -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-5 backdrop-blur-sm overflow-y-auto">
+    <div id="modalDialog" class="relative my-auto w-full max-w-4xl rounded-3xl border border-zinc-800 bg-[#111114] shadow-2xl overflow-hidden animate-fade-up">
+      <!-- Phần đầu Modal -->
+      <div class="flex items-center justify-between border-b border-zinc-800 bg-[#18181b] px-5 py-4">
+        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-white">Tiêu đề</h3>
+        <button onclick="closeModal()" class="rounded-xl border border-zinc-700/70 bg-zinc-900 p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <!-- Nội dung động của Modal -->
+      <div id="modalBody" class="max-h-[82vh] overflow-y-auto p-5 sm:p-6">
+        <!-- Render động -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nổi góc trên phải -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-[60] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ==================== MÃ JAVASCRIPT CHÍNH CỦA ỨNG DỤNG ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH HỆ THỐNG & DỮ LIỆU KHỞI TẠO (STORAGE PERSISTENCE)
+    // =========================================================================
+    const STORAGE_KEY = 'PLATINUM_SUPPLEMENTS_DB_V1';
+
+    // Thông tin Chủ sở hữu (Owner Admin) theo yêu cầu
+    const OWNER_CONFIG = {
+      email: 'platinumsupplement2@gmail.com',
+      password: 'Fordfocus@2015',
+      primaryEmail: 'lienhe@platinumsupplements.asia',
+      hiddenCcEmail: 'platinumsupplemt2@gmail.com',
+      phone: '+840833950899',
+      domain: 'Platinumsupplements.asia',
+      paypalId: 'Nguyentheduong11113333@gmail.com',
+      paypalHandle: '@MAC11113333'
+    };
+
+    // Danh sách Tỉnh / Thành / Thị xã / Quận huyện tiêu biểu tại Việt Nam
+    const VIETNAM_REGIONS = [
+      'Hải Phòng - Gia Viên',
+      'Hải Phòng - Ngô Quyền',
+      'Hải Phòng - Lê Chân',
+      'Hải Phòng - Hồng Bàng',
+      'Hải Phòng - Thủy Nguyên',
+      'Hà Nội - Cầu Giấy',
+      'Hà Nội - Đống Đa',
+      'Hà Nội - Hoàn Kiếm',
+      'Hà Nội - Nam Từ Liêm',
+      'TP. Hồ Chí Minh - Quận 1',
+      'TP. Hồ Chí Minh - Quận 10',
+      'TP. Hồ Chí Minh - Thủ Đức',
+      'TP. Hồ Chí Minh - Bình Thạnh',
+      'Đà Nẵng - Hải Châu',
+      'Đà Nẵng - Sơn Trà',
+      'Cần Thơ - Ninh Kiều',
+      'Quảng Ninh - Hạ Long',
+      'Bắc Ninh - TP. Bắc Ninh',
+      'Nghệ An - TP. Vinh',
+      'Khánh Hòa - Nha Trang'
+    ];
+
+    // Bảng xếp hạng sáng tạo dành cho Thành viên Platinum
+    const MEMBER_RANKS = [
+      { name: 'Platinum Titan', minPoints: 900, badgeColor: 'bg-orange-500/20 text-orange-300 border-orange-500/40', icon: 'crown' },
+      { name: 'Vanguard Coach', minPoints: 700, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40', icon: 'award' },
+      { name: 'Iron Strategist', minPoints: 500, badgeColor: 'bg-sky-500/20 text-sky-300 border-sky-500/40', icon: 'shield' },
+      { name: 'Pulse Responder', minPoints: 0, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', icon: 'sparkles' }
+    ];
+
+    // Tạo ảnh QR mẫu dạng SVG Data URL để chuyển khoản ngân hàng hoạt động ngay không cần file ngoài
+    function generateDefaultQrSvg(bankName = 'VCB', account = '1029384756', owner = 'NGUYEN THE DUONG') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+        <rect width="220" height="220" rx="16" fill="#ffffff"/>
+        <rect x="14" y="14" width="52" height="52" rx="8" fill="#09090b"/>
+        <rect x="22" y="22" width="36" height="36" rx="4" fill="#ffffff"/>
+        <rect x="30" y="30" width="20" height="20" rx="2" fill="#f97316"/>
+        <rect x="154" y="14" width="52" height="52" rx="8" fill="#09090b"/>
+        <rect x="162" y="22" width="36" height="36" rx="4" fill="#ffffff"/>
+        <rect x="170" y="30" width="20" height="20" rx="2" fill="#f97316"/>
+        <rect x="14" y="154" width="52" height="52" rx="8" fill="#09090b"/>
+        <rect x="22" y="162" width="36" height="36" rx="4" fill="#ffffff"/>
+        <rect x="30" y="170" width="20" height="20" rx="2" fill="#f97316"/>
+        <rect x="82" y="20" width="12" height="12" fill="#09090b"/>
+        <rect x="104" y="20" width="12" height="24" fill="#09090b"/>
+        <rect x="126" y="32" width="14" height="14" fill="#f97316"/>
+        <rect x="82" y="54" width="20" height="12" fill="#09090b"/>
+        <rect x="114" y="54" width="26" height="12" fill="#09090b"/>
+        <rect x="20" y="84" width="18" height="12" fill="#09090b"/>
+        <rect x="48" y="84" width="24" height="18" fill="#09090b"/>
+        <rect x="84" y="84" width="52" height="52" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+        <text x="110" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#ea580c">PLATINUM</text>
+        <text x="110" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#09090b">${bankName}</text>
+        <rect x="148" y="84" width="18" height="24" fill="#09090b"/>
+        <rect x="176" y="84" width="24" height="12" fill="#09090b"/>
+        <rect x="20" y="114" width="28" height="14" fill="#09090b"/>
+        <rect x="148" y="118" width="52" height="14" fill="#09090b"/>
+        <rect x="84" y="150" width="14" height="24" fill="#09090b"/>
+        <rect x="108" y="150" width="28" height="14" fill="#f97316"/>
+        <rect x="108" y="174" width="16" height="26" fill="#09090b"/>
+        <rect x="134" y="174" width="24" height="14" fill="#09090b"/>
+        <rect x="168" y="154" width="32" height="32" rx="6" fill="#09090b"/>
+        <text x="110" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#3f3f46">${account}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Dữ liệu mặc định ban đầu (3 sản phẩm chính, có thể thêm/sửa/xóa tự do)
+    function createDefaultState() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+
+      return {
+        // Danh sách tài khoản người dùng (Customer & Staff được phân quyền rõ ràng)
+        accounts: [
+          {
+            id: 'acc-staff-khoi',
+            name: 'Trần Minh Khôi',
+            email: 'khoi.ops@platinumsupplements.asia',
+            role: 'staff',
+            points: 760,
+            active: true
+          },
+          {
+            id: 'acc-staff-nam',
+            name: 'Lê Hoàng Nam',
+            email: 'nam.coach@platinumsupplements.asia',
+            role: 'staff',
+            points: 540,
+            active: true
+          },
+          {
+            id: 'acc-cust-demo',
+            name: 'Nguyễn Minh Tuấn',
+            email: 'tuan.member@gmail.com',
+            role: 'customer',
+            points: 180,
+            active: true
+          }
+        ],
+        // Hộp thư tin nhắn & câu hỏi khách hàng để Admin / Working Member phản hồi
+        messages: [
+          {
+            id: 'MSG-1001',
+            date: `${dd}/${mm}/${yyyy} 09:40`,
+            senderName: 'Phạm Quốc Bảo',
+            phone: '0904 112 778',
+            email: 'quocbao.gym@gmail.com',
+            targetMember: 'Lê Hoàng Nam',
+            subject: 'Tư vấn liều dùng Rule 1 Whey + Creatine cho người mới',
+            content: 'Mình tập gym được 2 tháng, cao 1m70 nặng 64kg thì nên dùng Creatine vào lúc nào và có giao nhanh 4h tại Hải Phòng không?',
+            status: 'Chưa trả lời',
+            reply: '',
+            repliedBy: '',
+            repliedAt: ''
+          }
+        ],
+        products: [
+          {
+            id: 'prod-creatine-01',
+            name: 'Platinum Creatine Monohydrate Micronized 300g',
+            category: 'Creatine',
+            price: 490000,
+            originalPrice: 580000,
+            weight: '300g • 60 Servings',
+            flavor: 'Unflavored (Tinh khiết)',
+            stock: 42,
+            image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=800&q=80',
+            description: 'Creatine Monohydrate siêu mịn 200 mesh giúp tăng sức mạnh bùng nổ, phục hồi ATP nhanh chóng và tăng thể tích tế bào cơ bắp.'
+          },
+          {
+            id: 'prod-whey-02',
+            name: 'Rule 1 Whey Blend Isolate & Concentrate 5Lbs',
+            category: 'Whey',
+            price: 1650000,
+            originalPrice: 1890000,
+            weight: '2.27kg • 68 Servings',
+            flavor: 'Chocolate Fudge',
+            stock: 28,
+            image: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=800&q=80',
+            description: '24g Protein tinh khiết mỗi muỗng kết hợp Whey Isolate, Hydrolysate và Concentrate giúp hấp thu nhanh, nuôi cơ nạc tối ưu sau tập.'
+          },
+          {
+            id: 'prod-mass-03',
+            name: 'Mutant Mass Extreme 2500 Tăng Cân Nhanh 12Lbs',
+            category: 'Mass',
+            price: 1990000,
+            originalPrice: 2250000,
+            weight: '5.44kg • Túi lớn',
+            flavor: 'Triple Chocolate',
+            stock: 19,
+            image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
+            description: 'Nguồn năng lượng sạch lên đến 1270 Kcal & 46g Protein mỗi khẩu phần dành riêng cho người gầy khó hấp thu cần tăng cân, tăng cơ dày.'
+          }
+        ],
+        promos: [
+          {
+            code: 'PLATINUM10',
+            type: 'percent',
+            value: 10,
+            minOrder: 0,
+            description: 'Giảm ngay 10% cho đơn hàng đầu tiên tại Platinumsupplements.asia',
+            active: true
+          },
+          {
+            code: 'FREESHIP4H',
+            type: 'fixed',
+            value: 30000,
+            minOrder: 400000,
+            description: 'Hỗ trợ 30.000đ phí giao hàng nhanh nội thành 4h cho đơn từ 400.000đ',
+            active: true
+          },
+          {
+            code: 'TITAN50K',
+            type: 'fixed',
+            value: 50000,
+            minOrder: 1000000,
+            description: 'Giảm trực tiếp 50.000đ cho hóa đơn từ 1.000.000đ trở lên',
+            active: true
+          }
+        ],
+        members: [
+          {
+            id: 'mem-1',
+            name: 'Nguyễn Thế Dương',
+            role: 'Founder & Chủ sở hữu',
+            email: 'platinumsupplement2@gmail.com',
+            phone: '+840833950899',
+            points: 980,
+            specialty: 'Chuyên gia dinh dưỡng thể hình & Đối soát hệ thống'
+          },
+          {
+            id: 'mem-2',
+            name: 'Trần Minh Khôi',
+            role: 'Quản lý Vận hành & Giao 4h',
+            email: 'khoi.ops@platinumsupplements.asia',
+            phone: '0912 889 432',
+            points: 760,
+            specialty: 'Điều phối kho Hải Phòng - Hà Nội - TP.HCM'
+          },
+          {
+            id: 'mem-3',
+            name: 'Lê Hoàng Nam',
+            role: 'HLV Tư vấn Bulking & Cutting',
+            email: 'nam.coach@platinumsupplements.asia',
+            phone: '0987 441 210',
+            points: 540,
+            specialty: 'Tư vấn Whey, Creatine, Pre-Workout cá nhân hóa'
+          },
+          {
+            id: 'mem-4',
+            name: 'Phạm Thu Hà',
+            role: 'Chăm sóc khách hàng 24/7',
+            email: 'lienhe@platinumsupplements.asia',
+            phone: '+840833950899',
+            points: 350,
+            specialty: 'Hỗ trợ hóa đơn, đổi trả & thanh toán quốc tế'
+          }
+        ],
+        addresses: [
+          {
+            id: 'addr-1',
+            title: 'Trụ sở chính & Kho Hải Phòng (Giao 4h)',
+            region: 'Hải Phòng - Gia Viên',
+            detail: 'Số 188 Lạch Tray, Phường Gia Viên, Quận Ngô Quyền, Hải Phòng',
+            hours: '08:00 - 22:00 (Hỗ trợ giao nhanh 4h)',
+            isDefault: true
+          },
+          {
+            id: 'addr-2',
+            title: 'Điểm giao nhanh Hà Nội (Giao 4h)',
+            region: 'Hà Nội - Cầu Giấy',
+            detail: 'Số 68 Trần Thái Tông, Dịch Vọng, Cầu Giấy, Hà Nội',
+            hours: '08:30 - 21:30',
+            isDefault: false
+          },
+          {
+            id: 'addr-3',
+            title: 'Điểm giao nhanh TP. Hồ Chí Minh (Giao 4h)',
+            region: 'TP. Hồ Chí Minh - Quận 10',
+            detail: 'Số 245 Sư Vạn Hạnh, Phường 9, Quận 10, TP. Hồ Chí Minh',
+            hours: '08:30 - 22:00',
+            isDefault: false
+          }
+        ],
+        bankInfo: {
+          bankName: 'Vietcombank (VCB)',
+          bankShort: 'VCB',
+          accountNumber: '1029384756',
+          accountHolder: 'NGUYEN THE DUONG',
+          branch: 'Chi nhánh Hải Phòng',
+          paypalEmail: OWNER_CONFIG.paypalId,
+          paypalHandle: OWNER_CONFIG.paypalHandle,
+          enableQr: true,
+          enablePaypal: true,
+          enableCard: true,
+          enableCod: true,
+          qrDataUrl: generateDefaultQrSvg('VCB', '1029384756', 'NGUYEN THE DUONG')
+        },
+        orders: [
+          {
+            id: 'ORD-20261201',
+            date: `${dd}/${mm}/${yyyy} 10:15`,
+            customerName: 'Hoàng Văn Hùng',
+            phone: '0936 551 908',
+            region: 'Hải Phòng - Gia Viên',
+            address: '42 Lê Hồng Phong, Gia Viên, Hải Phòng',
+            items: [
+              { id: 'prod-whey-02', name: 'Rule 1 Whey Blend Isolate & Concentrate 5Lbs', price: 1650000, qty: 1 }
+            ],
+            subtotal: 1650000,
+            discount: 165000,
+            promoCode: 'PLATINUM10',
+            totalVnd: 1485000,
+            totalUsd: '58.35',
+            paymentMethod: 'Chuyển khoản QR Ngân hàng',
+            status: 'Đã xác nhận'
+          }
+        ],
+        cart: [],
+        exchangeRate: 25450,
+        lastRateUpdated: new Date().toISOString(),
+        currentUser: null
+      };
+    }
+
+    // Tải trạng thái từ localStorage hoặc khởi tạo mặc định
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const defaults = createDefaultState();
+        return {
+          ...defaults,
+          ...parsed,
+          bankInfo: {
+            ...defaults.bankInfo,
+            ...(parsed.bankInfo || {})
+          }
+        };
+      } catch (err) {
+        console.error('Lỗi đọc dữ liệu localStorage:', err);
+        return createDefaultState();
+      }
+    }
+
+    let appState = loadState();
+    let selectedCategory = 'Tất cả';
+    let rateSecondsLeft = 60;
+    let activeCheckoutState = {
+      items: [],
+      promoCode: '',
+      discountAmount: 0,
+      paymentMethod: 'qr'
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Lỗi lưu dữ liệu localStorage:', err);
+      }
+    }
+
+    // Kiểm tra vai trò hiện tại: 'owner' | 'staff' | 'customer' | null
+    function getCurrentRole() {
+      const user = appState.currentUser;
+      if (!user) return null;
+      if (user.role === 'owner' || user.email?.toLowerCase() === OWNER_CONFIG.email.toLowerCase()) {
+        return 'owner';
+      }
+      if (user.role === 'staff') {
+        return 'staff';
+      }
+      return 'customer';
+    }
+
+    function isOwnerAdmin() {
+      return getCurrentRole() === 'owner';
+    }
+
+    function canAccessStaffOrAdminPortal() {
+      const role = getCurrentRole();
+      return role === 'owner' || role === 'staff';
+    }
+
+    // =========================================================================
+    // 2. HÀM TIỆN ÍCH ĐỊNH DẠNG TIỀN TỆ, XẾP HẠNG & THÔNG BÁO
+    // =========================================================================
+    function formatVnd(amount) {
+      return Number(amount || 0).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function formatUsd(vndAmount) {
+      const usd = Number(vndAmount || 0) / (appState.exchangeRate || 25450);
+      return '$' + usd.toFixed(2);
+    }
+
+    function getMemberRank(points) {
+      const p = Number(points || 0);
+      for (const rank of MEMBER_RANKS) {
+        if (p >= rank.minPoints) return rank;
+      }
+      return MEMBER_RANKS[MEMBER_RANKS.length - 1];
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-500/40 bg-[#141816] text-emerald-200',
+        error: 'border-rose-500/40 bg-[#1a1315] text-rose-200',
+        info: 'border-orange-500/40 bg-[#1a1512] text-orange-200'
+      };
+      const iconName = type === 'error' ? 'alert-circle' : type === 'info' ? 'info' : 'check-circle-2';
+      toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md animate-fade-up ${colors[type] || colors.success}`;
+      toast.innerHTML = `<i data-lucide="${iconName}" class="h-4 w-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text, label = 'nội dung') {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Đã sao chép ${label}: ${text}`, 'info');
+      } catch (e) {
+        showToast('Không thể sao chép tự động, vui lòng bôi đen thủ công.', 'error');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // =========================================================================
+    // 3. CẬP NHẬT TỶ GIÁ USD/PAYPAL TỰ ĐỘNG MỖI 60 GIÂY
+    // =========================================================================
+    function refreshExchangeRate(manual = false) {
+      // Mô phỏng biến động tỷ giá thực tế quanh mốc 25.450đ
+      const baseRate = 25450;
+      const delta = Math.floor(Math.random() * 61) - 30;
+      appState.exchangeRate = baseRate + delta;
+      appState.lastRateUpdated = new Date().toISOString();
+      rateSecondsLeft = 60;
+      saveState();
+
+      const rateEl = document.getElementById('liveRateText');
+      if (rateEl) rateEl.textContent = formatVnd(appState.exchangeRate);
+      if (manual) {
+        showToast(`Đã cập nhật tỷ giá PayPal mới: 1 USD = ${formatVnd(appState.exchangeRate)}`, 'info');
+      }
+      // Nếu đang mở modal checkout, cập nhật lại giá USD hiển thị
+      const checkoutUsdPreview = document.getElementById('checkoutUsdEquivalent');
+      if (checkoutUsdPreview) {
+        updateCheckoutSummaryUI();
+      }
+    }
+
+    function startRateCountdown() {
+      const rateEl = document.getElementById('liveRateText');
+      if (rateEl) rateEl.textContent = formatVnd(appState.exchangeRate);
+
+      setInterval(() => {
+        rateSecondsLeft -= 1;
+        if (rateSecondsLeft <= 0) {
+          refreshExchangeRate(false);
+        }
+        const badge = document.getElementById('rateCountdownBadge');
+        if (badge) badge.textContent = `${rateSecondsLeft}s`;
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 4. RENDER GIAO DIỆN CHÍNH (SẢN PHẨM, LỌC, KHUYẾN MÃI, THÀNH VIÊN, ĐỊA CHỈ)
+    // =========================================================================
+    function renderCategoryBar() {
+      const bar = document.getElementById('categoryFilterBar');
+      if (!bar) return;
+      const baseCats = ['Tất cả', 'Whey', 'Mass', 'Creatine', 'Pre-Workout'];
+      const dynamicCats = appState.products.map(p => p.category).filter(Boolean);
+      const allCats = Array.from(new Set([...baseCats, ...dynamicCats]));
+
+      bar.innerHTML = allCats.map(cat => {
+        const active = selectedCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${escapeHtml(cat)}')"
+            class="rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition ${
+              active
+                ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
+                : 'border border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-700 hover:text-white'
+            }"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryBar();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+      const sortOrder = document.getElementById('sortPriceSelect')?.value || 'asc';
+
+      let list = [...appState.products];
+      if (selectedCategory !== 'Tất cả') {
+        list = list.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase());
+      }
+
+      list.sort((a, b) => sortOrder === 'asc' ? a.price - b.price : b.price - a.price);
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-dashed border-zinc-800 bg-[#111114] p-12 text-center">
+            <p class="text-sm font-semibold text-zinc-300">Chưa có sản phẩm nào trong danh mục "${escapeHtml(selectedCategory)}".</p>
+            <button onclick="selectCategory('Tất cả')" class="mt-3 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600">
+              Xem tất cả sản phẩm
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(prod => {
+        const discountPct = prod.originalPrice && prod.originalPrice > prod.price
+          ? Math.round(((prod.originalPrice - prod.price) / prod.originalPrice) * 100)
+          : 0;
+
+        return `
+          <article class="group flex flex-col overflow-hidden rounded-3xl border border-zinc-800/90 bg-[#111114] transition duration-300 hover:-translate-y-1 hover:border-orange-500/50">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+              <img
+                src="${escapeHtml(prod.image)}"
+                onerror="this.src='https://placehold.co/600x450/18181b/f97316?text=${encodeURIComponent(prod.name)}'"
+                alt="${escapeHtml(prod.name)}"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-transparent opacity-70"></div>
+              <span class="absolute top-3 left-3 rounded-lg border border-zinc-700/80 bg-[#09090b]/85 px-2.5 py-1 text-[11px] font-bold text-orange-400 backdrop-blur-sm">
+                ${escapeHtml(prod.category)}
+              </span>
+              ${discountPct > 0 ? `
+                <span class="absolute top-3 right-3 rounded-lg bg-orange-500 px-2 py-1 text-[11px] font-extrabold text-white">
+                  -${discountPct}%
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-center justify-between text-[11px] text-zinc-400">
+                <span>${escapeHtml(prod.weight || 'Chính hãng')}</span>
+                <span class="text-emerald-400">Còn ${prod.stock ?? 20} sp</span>
+              </div>
+
+              <h3 class="mt-1.5 line-clamp-2 text-base font-bold text-white group-hover:text-orange-400 transition">
+                ${escapeHtml(prod.name)}
+              </h3>
+
+              <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-400">
+                ${escapeHtml(prod.description)}
+              </p>
+
+              <div class="mt-4 pt-3 border-t border-zinc-800/80">
+                <div class="flex items-baseline justify-between">
+                  <div>
+                    <span class="text-lg font-black text-orange-500">${formatVnd(prod.price)}</span>
+                    ${prod.originalPrice && prod.originalPrice > prod.price ? `
+                      <span class="ml-1.5 text-xs text-zinc-500 line-through">${formatVnd(prod.originalPrice)}</span>
+                    ` : ''}
+                  </div>
+                  <span class="text-[11px] font-medium text-zinc-400">≈ ${formatUsd(prod.price)}</span>
+                </div>
+
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  <button onclick="addToCart('${prod.id}')" class="flex items-center justify-center gap-1.5 rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-orange-500/60 hover:bg-zinc-800">
+                    <i data-lucide="shopping-cart" class="h-3.5 w-3.5 text-orange-400"></i>
+                    <span>Thêm giỏ</span>
+                  </button>
+                  <button onclick="openBuyNowModal('${prod.id}')" class="flex items-center justify-center gap-1.5 rounded-xl bg-orange-500 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-orange-600">
+                    <span>Mua ngay</span>
+                    <i data-lucide="zap" class="h-3.5 w-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPromos() {
+      const container = document.getElementById('publicPromoList');
+      if (!container) return;
+      const activePromos = appState.promos.filter(p => p.active !== false);
+
+      container.innerHTML = activePromos.map(promo => {
+        const discountLabel = promo.type === 'percent'
+          ? `Giảm ${promo.value}%`
+          : `Giảm ${formatVnd(promo.value)}`;
+
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#18181b] p-4 transition hover:border-orange-500/40">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg border border-orange-500/40 bg-orange-500/10 px-2.5 py-1 font-mono text-xs font-extrabold tracking-wider text-orange-400">
+                  ${escapeHtml(promo.code)}
+                </span>
+                <span class="text-xs font-bold text-emerald-400">${discountLabel}</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-300">${escapeHtml(promo.description)}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-zinc-800 pt-3 text-[11px] text-zinc-400">
+              <span>Đơn tối thiểu: ${promo.minOrder > 0 ? formatVnd(promo.minOrder) : '0đ'}</span>
+              <button onclick="copyTextToClipboard('${escapeHtml(promo.code)}', 'mã giảm giá')" class="inline-flex items-center gap-1 font-semibold text-orange-400 hover:text-orange-300">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                <span>Sao chép mã</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderMembersAndAddresses() {
+      const membersGrid = document.getElementById('publicMembersGrid');
+      if (membersGrid) {
+        membersGrid.innerHTML = appState.members.map(m => {
+          const rank = getMemberRank(m.points);
+          return `
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 transition hover:border-zinc-700">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-white">${escapeHtml(m.name)}</h4>
+                  <p class="text-xs text-zinc-400">${escapeHtml(m.role)}</p>
+                </div>
+                <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${rank.badgeColor}">
+                  <i data-lucide="${rank.icon}" class="h-3 w-3"></i>
+                  ${rank.name}
+                </span>
+              </div>
+              <p class="mt-2.5 text-xs text-zinc-300">${escapeHtml(m.specialty)}</p>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/80 pt-2.5 text-[11px] text-zinc-400">
+                <span>Điểm cống hiến: <strong class="text-orange-400">${m.points} pts</strong></span>
+                <button onclick="openContactTeamModal('${escapeHtml(m.name)}')" class="font-semibold text-orange-400 hover:underline">
+                  Nhắn hỗ trợ →
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const addrList = document.getElementById('publicAddressesList');
+      if (addrList) {
+        addrList.innerHTML = appState.addresses.map(addr => `
+          <div class="rounded-2xl border ${addr.isDefault ? 'border-orange-500/40 bg-orange-500/5' : 'border-zinc-800 bg-[#18181b]'} p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="h-4 w-4 text-orange-500 shrink-0"></i>
+                ${escapeHtml(addr.title)}
+              </span>
+              ${addr.isDefault ? '<span class="rounded-full bg-orange-500/20 px-2 py-0.5 text-[10px] font-bold text-orange-300">Trụ sở chính</span>' : ''}
+            </div>
+            <p class="mt-1.5 text-xs text-zinc-300">${escapeHtml(addr.detail)}</p>
+            <p class="mt-1 text-[11px] text-zinc-400">Khu vực: ${escapeHtml(addr.region)} • ${escapeHtml(addr.hours)}</p>
+          </div>
+        `).join('');
+      }
+
+      const footerList = document.getElementById('footerContactList');
+      if (footerList) {
+        const defaultAddr = appState.addresses.find(a => a.isDefault) || appState.addresses[0];
+        footerList.innerHTML = `
+          <li class="flex items-start gap-2">
+            <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-orange-500"></i>
+            <span>${escapeHtml(defaultAddr ? defaultAddr.detail : 'Hải Phòng, Việt Nam')}</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="phone" class="h-4 w-4 shrink-0 text-orange-500"></i>
+            <span>+840833950899</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="mail" class="h-4 w-4 shrink-0 text-orange-500"></i>
+            <span>lienhe@platinumsupplements.asia</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="clock" class="h-4 w-4 shrink-0 text-orange-500"></i>
+            <span>Giao nhanh nội thành 4h (08:00 - 22:00)</span>
+          </li>
+        `;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateHeaderAuthAndCartUI() {
+      const totalItems = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cartCountBadge');
+      if (badge) badge.textContent = totalItems;
+
+      const user = appState.currentUser;
+      const role = getCurrentRole();
+      const loginLabel = document.getElementById('loginBtnLabel');
+      const authBadge = document.getElementById('authHeaderBadge');
+      const navAdminBtn = document.getElementById('navAdminBtn');
+      const mobileAdminBtn = document.getElementById('mobileAdminBtn');
+
+      if (user) {
+        if (loginLabel) loginLabel.textContent = user.name.split(' ').pop();
+        const roleLabel = role === 'owner'
+          ? 'Owner Admin'
+          : role === 'staff'
+            ? 'Working Member'
+            : 'Khách hàng';
+        const roleClass = role === 'owner'
+          ? 'border-orange-500/40 bg-orange-500/10 text-orange-300'
+          : role === 'staff'
+            ? 'border-sky-500/40 bg-sky-500/10 text-sky-300'
+            : 'border-zinc-800 bg-[#141418] text-zinc-300';
+
+        if (authBadge) {
+          authBadge.innerHTML = `
+            <span class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${roleClass}">
+              ${roleLabel}
+            </span>
+          `;
+        }
+        if (role === 'owner' || role === 'staff') {
+          if (navAdminBtn) {
+            navAdminBtn.classList.remove('hidden');
+            navAdminBtn.classList.add('inline-flex');
+            navAdminBtn.querySelector('span').textContent = role === 'owner' ? 'Quản trị' : 'Cổng Cộng sự';
+          }
+          if (mobileAdminBtn) {
+            mobileAdminBtn.classList.remove('hidden');
+            mobileAdminBtn.classList.add('flex');
+          }
+        } else {
+          navAdminBtn?.classList.add('hidden');
+          mobileAdminBtn?.classList.add('hidden');
+        }
+      } else {
+        if (loginLabel) loginLabel.textContent = 'Đăng nhập';
+        if (authBadge) authBadge.innerHTML = '';
+        navAdminBtn?.classList.add('hidden');
+        mobileAdminBtn?.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. QUẢN LÝ GIỎ HÀNG (CART)
+    // =========================================================================
+    function addToCart(productId, qty = 1) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = appState.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        appState.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          weight: product.weight,
+          qty
+        });
+      }
+      saveState();
+      updateHeaderAuthAndCartUI();
+      showToast(`Đã thêm "${product.name}" vào giỏ hàng!`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = appState.cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      appState.cart[idx].qty += delta;
+      if (appState.cart[idx].qty <= 0) {
+        appState.cart.splice(idx, 1);
+      }
+      saveState();
+      updateHeaderAuthAndCartUI();
+      openCartModal();
+    }
+
+    function removeFromCart(productId) {
+      appState.cart = appState.cart.filter(item => item.id !== productId);
+      saveState();
+      updateHeaderAuthAndCartUI();
+      openCartModal();
+      showToast('Đã xóa sản phẩm khỏi giỏ hàng.', 'info');
+    }
+
+    function openCartModal() {
+      const items = appState.cart;
+      const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      let html = '';
+      if (items.length === 0) {
+        html = `
+          <div class="py-10 text-center">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-800/80 text-orange-500">
+              <i data-lucide="shopping-bag" class="h-7 w-7"></i>
+            </div>
+            <h4 class="text-base font-bold text-white">Giỏ hàng của bạn đang trống</h4>
+            <p class="mt-1 text-xs text-zinc-400">Hãy chọn các dòng Whey, Creatine hoặc Mass chính hãng để bắt đầu.</p>
+            <button onclick="closeModal()" class="mt-5 rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white hover:bg-orange-600">
+              Tiếp tục xem sản phẩm
+            </button>
+          </div>
+        `;
+      } else {
+        html = `
+          <div class="space-y-3.5">
+            ${items.map(item => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-[#18181b] p-3.5">
+                <div class="flex items-center gap-3.5">
+                  <img src="${escapeHtml(item.image)}" onerror="this.src='https://placehold.co/100x100/18181b/f97316?text=PS'" alt="${escapeHtml(item.name)}" class="h-16 w-16 rounded-xl object-cover bg-zinc-900 shrink-0" />
+                  <div>
+                    <h4 class="text-sm font-bold text-white">${escapeHtml(item.name)}</h4>
+                    <p class="text-xs text-zinc-400">${escapeHtml(item.weight || '')}</p>
+                    <p class="mt-1 text-xs font-bold text-orange-400">${formatVnd(item.price)} / sp</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-3">
+                  <div class="flex items-center rounded-xl border border-zinc-700 bg-[#111114]">
+                    <button onclick="updateCartQty('${item.id}', -1)" class="px-3 py-1.5 text-sm font-bold text-zinc-300 hover:text-white">-</button>
+                    <span class="px-2.5 text-xs font-bold text-white">${item.qty}</span>
+                    <button onclick="updateCartQty('${item.id}', 1)" class="px-3 py-1.5 text-sm font-bold text-zinc-300 hover:text-white">+</button>
+                  </div>
+                  <span class="min-w-[95px] text-right text-sm font-extrabold text-white">${formatVnd(item.price * item.qty)}</span>
+                  <button onclick="removeFromCart('${item.id}')" class="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-500/10 hover:text-rose-400" title="Xóa">
+                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-zinc-400">Tạm tính (${items.reduce((s, i) => s + i.qty, 0)} sản phẩm):</span>
+              <span class="text-lg font-black text-orange-500">${formatVnd(subtotal)}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-xs text-zinc-400">
+              <span>Quy đổi PayPal (1 USD = ${formatVnd(appState.exchangeRate)}):</span>
+              <span class="font-semibold text-zinc-200">${formatUsd(subtotal)} USD</span>
+            </div>
+            <div class="mt-4 flex flex-wrap justify-end gap-3">
+              <button onclick="closeModal()" class="rounded-xl border border-zinc-700 px-4 py-2.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800">
+                Mua thêm
+              </button>
+              <button onclick="openBuyNowModal()" class="btn-ember-glow inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-orange-600">
+                <span>Tiến hành thanh toán</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      openModal('Giỏ hàng Platinum Supplements', html);
+    }
+
+    // =========================================================================
+    // 7. ĐĂNG NHẬP, ĐĂNG KÝ (CHỈ CẤP CUSTOMER) & BẢNG ĐIỀU KHIỂN PHÂN QUYỀN
+    // =========================================================================
+    function openLoginModal(mode = 'login') {
+      if (appState.currentUser) {
+        const u = appState.currentUser;
+        const role = getCurrentRole();
+        const badgeText = role === 'owner'
+          ? 'Chủ sở hữu hệ thống (Owner Admin — Toàn quyền & Thanh toán)'
+          : role === 'staff'
+            ? 'Thành viên làm việc / Cộng sự (Working Member — Phản hồi tin nhắn & Nội dung, khóa Thanh toán)'
+            : 'Thành viên khách hàng (Customer Level)';
+
+        openModal('Tài khoản của bạn', `
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+              <div>
+                <p class="text-base font-bold text-white">${escapeHtml(u.name)}</p>
+                <p class="text-xs text-zinc-400">${escapeHtml(u.email)}</p>
+                <span class="mt-2 inline-block rounded-full bg-orange-500/20 px-3 py-1 text-[11px] font-bold text-orange-300">
+                  ${badgeText}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${(role === 'owner' || role === 'staff') ? `
+                  <button onclick="openAdminDashboard('overview')" class="rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600">
+                    Mở Bảng điều khiển
+                  </button>
+                ` : ''}
+                <button onclick="logoutUser()" class="rounded-xl border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800">
+                  Đăng xuất
+                </button>
+              </div>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      const isSignup = mode === 'signup';
+      openModal(isSignup ? 'Đăng ký thành viên khách hàng' : 'Đăng nhập — Platinum Supplements', `
+        <div class="mx-auto max-w-md space-y-4">
+          <div class="grid grid-cols-2 gap-2 rounded-2xl border border-zinc-800 bg-[#18181b] p-1">
+            <button type="button" onclick="openLoginModal('login')" class="rounded-xl py-2 text-xs font-bold transition ${!isSignup ? 'bg-orange-500 text-white' : 'text-zinc-400 hover:text-white'}">
+              Đăng nhập
+            </button>
+            <button type="button" onclick="openLoginModal('signup')" class="rounded-xl py-2 text-xs font-bold transition ${isSignup ? 'bg-orange-500 text-white' : 'text-zinc-400 hover:text-white'}">
+              Đăng ký (Khách hàng)
+            </button>
+          </div>
+
+          ${!isSignup ? `
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+              <div class="rounded-2xl border border-orange-500/30 bg-orange-500/10 p-3.5 text-xs text-orange-200 space-y-1">
+                <p class="font-bold">Tài khoản Quản trị viên (Owner Admin):</p>
+                <p>Email: <code class="font-mono text-white">platinumsupplement2@gmail.com</code></p>
+                <p>Mật khẩu: <code class="font-mono text-white">Fordfocus@2015</code></p>
+                <p class="text-[11px] text-orange-300/90 pt-1">Thành viên làm việc (Working Member) do Owner Admin cấp quyền sẽ đăng nhập bằng email đã được gán quyền.</p>
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs text-zinc-400">Email đăng nhập *</label>
+                <input id="loginEmail" type="email" required placeholder="Nhập email..." class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs text-zinc-400">Mật khẩu *</label>
+                <input id="loginPassword" type="password" required placeholder="Nhập mật khẩu..." class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+
+              <button type="submit" class="btn-ember-glow w-full rounded-xl bg-orange-500 py-3 text-xs sm:text-sm font-bold text-white transition hover:bg-orange-600">
+                Đăng nhập ngay
+              </button>
+            </form>
+          ` : `
+            <form onsubmit="handleSignupSubmit(event)" class="space-y-4">
+              <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
+                Tài khoản đăng ký mới mặc định ở cấp độ <strong>Khách hàng (Normal Member)</strong>. Quyền Cộng sự / Làm việc (Working Member) chỉ do Chủ sở hữu <strong>platinumsupplement2@gmail.com</strong> phân quyền.
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs text-zinc-400">Họ và tên *</label>
+                <input id="signupName" type="text" required placeholder="Ví dụ: Đặng Gia Huy" class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs text-zinc-400">Email cá nhân *</label>
+                <input id="signupEmail" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs text-zinc-400">Mật khẩu *</label>
+                <input id="signupPassword" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự..." class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-orange-500 focus:outline-none" />
+              </div>
+
+              <!-- Cấp độ tài khoản cố định là Khách hàng (Customer), không cho tự chọn Staff/Admin -->
+              <div>
+                <label class="mb-1 block text-xs text-zinc-400">Cấp độ tài khoản</label>
+                <input type="text" readonly value="Khách hàng (Normal Member — Customer)" class="w-full rounded-xl border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-xs text-zinc-400 cursor-not-allowed" />
+              </div>
+
+              <button type="submit" class="btn-ember-glow w-full rounded-xl bg-orange-500 py-3 text-xs sm:text-sm font-bold text-white transition hover:bg-orange-600">
+                Tạo tài khoản Khách hàng
+              </button>
+            </form>
+          `}
+        </div>
+      `);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      if (email === OWNER_CONFIG.email.toLowerCase() && password === OWNER_CONFIG.password) {
+        appState.currentUser = {
+          name: 'Nguyễn Thế Dương (Owner)',
+          email: OWNER_CONFIG.email,
+          role: 'owner'
+        };
+        saveState();
+        updateHeaderAuthAndCartUI();
+        showToast('Đăng nhập quyền Chủ sở hữu (Owner Admin) thành công!');
+        openAdminDashboard('overview');
+        return;
+      }
+
+      // Kiểm tra xem email có được Owner Admin cấp quyền Working Member ('staff') hay không
+      const matchedAccount = (appState.accounts || []).find(a => a.email.toLowerCase() === email && a.active !== false);
+      if (matchedAccount && matchedAccount.role === 'staff') {
+        appState.currentUser = {
+          name: matchedAccount.name,
+          email: matchedAccount.email,
+          role: 'staff'
+        };
+        saveState();
+        updateHeaderAuthAndCartUI();
+        showToast(`Đăng nhập quyền Cộng sự / Làm việc (${matchedAccount.name})! Được phép phản hồi tin nhắn & sửa nội dung (không sửa Thanh toán).`);
+        openAdminDashboard('messages');
+        return;
+      }
+
+      // Tài khoản khách hàng thông thường ('customer')
+      appState.currentUser = {
+        name: matchedAccount ? matchedAccount.name : email.split('@')[0],
+        email,
+        role: 'customer'
+      };
+      saveState();
+      updateHeaderAuthAndCartUI();
+      closeModal();
+      showToast(`Chào mừng ${appState.currentUser.name} (Khách hàng) đã đăng nhập!`);
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+
+      if (email === OWNER_CONFIG.email.toLowerCase()) {
+        showToast('Email này thuộc quyền Chủ sở hữu, vui lòng dùng tab Đăng nhập.', 'error');
+        return;
+      }
+
+      const existingIdx = (appState.accounts || []).findIndex(a => a.email.toLowerCase() === email);
+      // Bắt buộc gán role = 'customer' khi tự đăng ký
+      const customerAccount = {
+        id: existingIdx >= 0 ? appState.accounts[existingIdx].id : 'acc-cust-' + Date.now(),
+        name,
+        email,
+        role: 'customer',
+        points: existingIdx >= 0 ? appState.accounts[existingIdx].points : 50,
+        active: true
+      };
+
+      if (!Array.isArray(appState.accounts)) appState.accounts = [];
+      if (existingIdx >= 0) {
+        // Nếu người dùng tự đăng ký lại, đảm bảo không tự nâng quyền lên staff/owner
+        appState.accounts[existingIdx].name = name;
+        appState.accounts[existingIdx].role = 'customer';
+      } else {
+        appState.accounts.push(customerAccount);
+      }
+
+      appState.currentUser = {
+        name,
+        email,
+        role: 'customer'
+      };
+
+      saveState();
+      updateHeaderAuthAndCartUI();
+      closeModal();
+      showToast(`Đăng ký thành công tài khoản Khách hàng cho ${name}!`);
+    }
+
+    function logoutUser() {
+      appState.currentUser = null;
+      saveState();
+      updateHeaderAuthAndCartUI();
+      closeModal();
+      showToast('Đã đăng xuất tài khoản.', 'info');
+    }
+
+    function openAdminOrLogin() {
+      if (canAccessStaffOrAdminPortal()) {
+        openAdminDashboard(isOwnerAdmin() ? 'overview' : 'messages');
+      } else {
+        openLoginModal('login');
+      }
+    }
+
+    function openAdminDashboard(activeTab = 'overview') {
+      if (!canAccessStaffOrAdminPortal()) {
+        openLoginModal('login');
+        return;
+      }
+
+      const ownerMode = isOwnerAdmin();
+      const roleBanner = ownerMode
+        ? `<div class="rounded-2xl border border-orange-500/40 bg-orange-500/10 px-4 py-2.5 text-xs text-orange-200 flex flex-wrap items-center justify-between gap-2">
+             <span><strong>Owner Admin (${OWNER_CONFIG.email}):</strong> Toàn quyền quản lý Sản phẩm, Đơn hàng, Khuyến mãi, Phản hồi tin nhắn, Thành viên/Cộng sự và Cấu hình Thanh toán.</span>
+             <span class="rounded-full bg-orange-500 px-2.5 py-0.5 text-[10px] font-bold text-white">FULL ACCESS</span>
+           </div>`
+        : `<div class="rounded-2xl border border-sky-500/40 bg-sky-500/10 px-4 py-2.5 text-xs text-sky-200 flex flex-wrap items-center justify-between gap-2">
+             <span><strong>Working Member (${escapeHtml(appState.currentUser.name)}):</strong> Được quyền trả lời tin nhắn khách hàng &amp; chỉnh sửa nội dung/sản phẩm/đơn hàng. <strong>Không được sửa Cấu hình Thanh toán &amp; phân quyền nhân sự.</strong></span>
+             <span class="rounded-full bg-sky-500/20 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">STAFF ACCESS</span>
+           </div>`;
+
+      const tabs = [
+        { id: 'overview', label: 'Tổng quan' },
+        { id: 'messages', label: `Tin nhắn (${(appState.messages || []).length})` },
+        { id: 'products', label: `Sản phẩm (${appState.products.length})` },
+        { id: 'orders', label: `Đơn hàng (${appState.orders.length})` },
+        { id: 'promos', label: `Mã ưu đãi (${appState.promos.length})` },
+        { id: 'team', label: ownerMode ? 'Đội ngũ & Phân quyền' : 'Đội ngũ & Địa chỉ' },
+        { id: 'payment', label: ownerMode ? 'Thanh toán (Owner)' : 'Thanh toán (Khóa)' }
+      ];
+
+      let tabContent = '';
+
+      if (activeTab === 'overview') {
+        const openMsgCount = (appState.messages || []).filter(m => m.status !== 'Đã trả lời').length;
+        const staffCount = (appState.accounts || []).filter(a => a.role === 'staff').length;
+        const customerCount = (appState.accounts || []).filter(a => a.role === 'customer').length;
+        tabContent = `
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+              <p class="text-zinc-400">Tin nhắn chờ phản hồi</p>
+              <p class="mt-1 text-2xl font-black text-orange-400">${openMsgCount}</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+              <p class="text-zinc-400">Working Members</p>
+              <p class="mt-1 text-2xl font-black text-sky-400">${staffCount}</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+              <p class="text-zinc-400">Thành viên Khách hàng</p>
+              <p class="mt-1 text-2xl font-black text-emerald-400">${customerCount}</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+              <p class="text-zinc-400">Tổng đơn hàng</p>
+              <p class="mt-1 text-2xl font-black text-white">${appState.orders.length}</p>
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'messages') {
+        const msgs = appState.messages || [];
+        tabContent = `
+          <div class="space-y-3.5 text-xs">
+            ${msgs.length === 0 ? '<p class="text-zinc-400">Chưa có tin nhắn hoặc câu hỏi nào từ khách hàng.</p>' : msgs.map(msg => `
+              <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-bold text-white">${escapeHtml(msg.senderName)}</span>
+                    <span class="ml-2 text-zinc-400">${escapeHtml(msg.phone)} • ${escapeHtml(msg.email || '')}</span>
+                  </div>
+                  <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    msg.status === 'Đã trả lời'
+                      ? 'bg-emerald-500/20 text-emerald-300'
+                      : 'bg-amber-500/20 text-amber-300'
+                  }">${escapeHtml(msg.status)}</span>
+                </div>
+                <p class="text-[11px] text-zinc-500">${escapeHtml(msg.date)} • Gửi tới: <strong class="text-zinc-300">${escapeHtml(msg.targetMember || 'Đội ngũ hỗ trợ')}</strong></p>
+                <p class="font-semibold text-orange-300">Chủ đề: ${escapeHtml(msg.subject)}</p>
+                <p class="rounded-xl bg-[#111114] p-3 text-zinc-200 leading-relaxed">${escapeHtml(msg.content)}</p>
+
+                ${msg.reply ? `
+                  <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3 text-emerald-200">
+                    <p class="text-[11px] font-bold text-emerald-400">Phản hồi bởi ${escapeHtml(msg.repliedBy)} (${escapeHtml(msg.repliedAt)}):</p>
+                    <p class="mt-1 leading-relaxed">${escapeHtml(msg.reply)}</p>
+                  </div>
+                ` : ''}
+
+                <form onsubmit="staffOrAdminReplyMessage(event, '${msg.id}')" class="flex flex-col sm:flex-row gap-2 pt-1">
+                  <input id="replyInput-${msg.id}" type="text" required value="${escapeHtml(msg.reply || '')}" placeholder="Nhập nội dung phản hồi khách hàng..." class="flex-1 rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white focus:border-orange-500 focus:outline-none" />
+                  <button type="submit" class="rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 shrink-0">
+                    Gửi phản hồi
+                  </button>
+                </form>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeTab === 'products') {
+        tabContent = `
+          <div class="space-y-5">
+            <form onsubmit="adminAddProduct(event)" class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-orange-400">+ Thêm / Cập nhật sản phẩm</h4>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <input id="newProdName" type="text" required placeholder="Tên sản phẩm..." class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white" />
+                <select id="newProdCat" class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white">
+                  <option value="Whey">Whey</option>
+                  <option value="Mass">Mass</option>
+                  <option value="Creatine">Creatine</option>
+                  <option value="Pre-Workout">Pre-Workout</option>
+                </select>
+                <input id="newProdPrice" type="number" required min="10000" step="1000" placeholder="Giá bán (VNĐ)..." class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white" />
+              </div>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <input id="newProdWeight" type="text" placeholder="Khối lượng (VD: 5Lbs • 70 lần dùng)" class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white" />
+                <input id="newProdImage" type="url" placeholder="Link ảnh URL (để trống dùng ảnh mặc định)" class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white" />
+                <input id="newProdDesc" type="text" placeholder="Mô tả ngắn công dụng..." class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white" />
+              </div>
+              <button type="submit" class="rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600">
+                Lưu sản phẩm mới
+              </button>
+            </form>
+
+            <div class="space-y-2.5">
+              ${appState.products.map(p => `
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-[#18181b] p-3 text-xs">
+                  <div class="flex items-center gap-3">
+                    <img src="${escapeHtml(p.image)}" class="h-12 w-12 rounded-xl object-cover bg-zinc-900" />
+                    <div>
+                      <p class="font-bold text-white">${escapeHtml(p.name)}</p>
+                      <p class="text-zinc-400">${escapeHtml(p.category)} • <span class="text-orange-400 font-bold">${formatVnd(p.price)}</span> • Kho: ${p.stock}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="adminQuickPriceBump('${p.id}', 50000)" class="rounded-lg border border-zinc-700 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-orange-500">+50k</button>
+                    <button onclick="adminDeleteProduct('${p.id}')" class="rounded-lg bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-400 hover:bg-rose-500/25">Xóa</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'orders') {
+        tabContent = `
+          <div class="space-y-3">
+            ${appState.orders.length === 0 ? '<p class="text-xs text-zinc-400">Chưa có đơn hàng nào.</p>' : appState.orders.map(o => `
+              <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 text-xs space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-mono font-bold text-orange-400">${escapeHtml(o.id)}</span>
+                    <span class="ml-2 text-zinc-400">${escapeHtml(o.date)}</span>
+                  </div>
+                  <select onchange="adminChangeOrderStatus('${o.id}', this.value)" class="rounded-lg border border-zinc-700 bg-[#111114] px-2.5 py-1 text-xs font-semibold text-white">
+                    ${['Chờ xác nhận', 'Đã xác nhận', 'Đang giao 4h', 'Hoàn thành', 'Đã hủy'].map(st => `
+                      <option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>
+                    `).join('')}
+                  </select>
+                </div>
+                <p class="text-zinc-200"><strong>${escapeHtml(o.customerName)}</strong> • ${escapeHtml(o.phone)} • ${escapeHtml(o.region)}</p>
+                <p class="text-zinc-400">Địa chỉ: ${escapeHtml(o.address)}</p>
+                <p class="text-zinc-300">Sản phẩm: ${o.items.map(i => `${escapeHtml(i.name)} (x${i.qty})`).join(', ')}</p>
+                <div class="flex justify-between border-t border-zinc-800 pt-2">
+                  <span class="text-zinc-400">PT: ${escapeHtml(o.paymentMethod)}</span>
+                  <span class="font-black text-orange-500">${formatVnd(o.totalVnd)} ($${o.totalUsd})</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeTab === 'promos') {
+        tabContent = `
+          <div class="space-y-4">
+            <form onsubmit="adminAddPromo(event)" class="grid grid-cols-1 gap-3 rounded-2xl border border-zinc-800 bg-[#18181b] p-4 sm:grid-cols-4">
+              <input id="newPromoCode" type="text" required placeholder="Mã (VD: VIP20)" class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs uppercase text-white" />
+              <select id="newPromoType" class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white">
+                <option value="percent">Giảm theo %</option>
+                <option value="fixed">Giảm tiền (VNĐ)</option>
+              </select>
+              <input id="newPromoVal" type="number" required min="1" placeholder="Giá trị (10 hoặc 50000)" class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white" />
+              <button type="submit" class="rounded-xl bg-orange-500 px-3 py-2 text-xs font-bold text-white hover:bg-orange-600">+ Thêm mã</button>
+            </form>
+
+            <div class="space-y-2">
+              ${appState.promos.map(pr => `
+                <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-[#18181b] p-3 text-xs">
+                  <div>
+                    <span class="font-mono font-bold text-orange-400">${escapeHtml(pr.code)}</span>
+                    <span class="ml-2 text-zinc-300">${pr.type === 'percent' ? `Giảm ${pr.value}%` : `Giảm ${formatVnd(pr.value)}`}</span>
+                    <p class="text-[11px] text-zinc-400">${escapeHtml(pr.description)}</p>
+                  </div>
+                  <button onclick="adminDeletePromo('${escapeHtml(pr.code)}')" class="rounded-lg bg-rose-500/15 px-2.5 py-1 text-[11px] text-rose-400">Xóa</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'team') {
+        const accounts = appState.accounts || [];
+        tabContent = `
+          <div class="space-y-4 text-xs">
+            ${ownerMode ? `
+              <form onsubmit="ownerAddOrPromoteStaff(event)" class="rounded-2xl border border-orange-500/30 bg-[#18181b] p-4 space-y-3">
+                <h4 class="font-bold text-orange-400">+ Thêm hoặc nâng cấp Thành viên làm việc (Working Member / Cộng sự)</h4>
+                <p class="text-[11px] text-zinc-400">Working Member có thể trả lời tin nhắn khách hàng &amp; chỉnh sửa nội dung/sản phẩm/đơn hàng, nhưng KHÔNG được sửa Cấu hình Thanh toán.</p>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <input id="staffNameInput" type="text" required placeholder="Họ tên cộng sự..." class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                  <input id="staffEmailInput" type="email" required placeholder="Email đăng nhập cộng sự..." class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                  <input id="staffSpecialtyInput" type="text" placeholder="Phụ trách (VD: Trả lời tin nhắn &amp; Tư vấn)" class="rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                </div>
+                <button type="submit" class="rounded-xl bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600">
+                  Cấp quyền Working Member
+                </button>
+              </form>
+            ` : `
+              <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-3.5 text-zinc-400">
+                Chỉ Owner Admin (<strong>${OWNER_CONFIG.email}</strong>) mới có quyền thêm, nâng cấp hoặc hạ cấp Working Member.
+              </div>
+            `}
+
+            <h4 class="font-bold text-white">Quản lý danh sách tài khoản &amp; vai trò</h4>
+            <div class="space-y-2.5">
+              ${accounts.map(acc => {
+                const isStaff = acc.role === 'staff';
+                return `
+                  <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#18181b] p-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <strong class="text-white">${escapeHtml(acc.name)}</strong>
+                        <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          isStaff ? 'bg-sky-500/20 text-sky-300' : 'bg-zinc-800 text-zinc-300'
+                        }">${isStaff ? 'Working Member (Cộng sự)' : 'Customer (Khách hàng)'}</span>
+                      </div>
+                      <p class="text-zinc-400 mt-0.5">${escapeHtml(acc.email)}</p>
+                    </div>
+                    ${ownerMode ? `
+                      <div class="flex items-center gap-2">
+                        <button onclick="ownerToggleStaffRole('${acc.id}')" class="rounded-lg border border-zinc-700 bg-[#111114] px-3 py-1.5 text-[11px] font-semibold text-orange-300 hover:border-orange-500">
+                          ${isStaff ? 'Hạ về Khách hàng' : 'Nâng lên Working Member'}
+                        </button>
+                        <button onclick="ownerRemoveAccount('${acc.id}')" class="rounded-lg bg-rose-500/15 px-2.5 py-1.5 text-[11px] text-rose-400 hover:bg-rose-500/25">
+                          Xóa
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'payment') {
+        // KHÓA CỨNG: Chỉ 'platinumsupplement2@gmail.com' mới được mở khóa sửa Thanh toán
+        if (!ownerMode) {
+          tabContent = `
+            <div class="rounded-2xl border border-rose-500/40 bg-rose-950/20 p-6 text-center space-y-3 text-xs">
+              <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/20 text-rose-400">
+                <i data-lucide="lock" class="h-6 w-6"></i>
+              </div>
+              <h4 class="text-base font-extrabold text-white">Cấu hình Thanh toán đã bị khóa quyền chỉnh sửa</h4>
+              <p class="mx-auto max-w-md text-zinc-300 leading-relaxed">
+                Chỉ tài khoản Chủ sở hữu duy nhất <strong class="text-orange-400">${OWNER_CONFIG.email}</strong> mới được phép thay đổi thông tin Ngân hàng/QR, PayPal hoặc cấu hình thanh toán.
+              </p>
+              <p class="text-[11px] text-zinc-400">
+                Thông tin hiện tại (chỉ đọc): ${escapeHtml(appState.bankInfo.bankName)} • STK ${escapeHtml(appState.bankInfo.accountNumber)} • PayPal ${escapeHtml(appState.bankInfo.paypalEmail || OWNER_CONFIG.paypalId)}
+              </p>
+            </div>
+          `;
+        } else {
+          tabContent = `
+            <div class="space-y-4 text-xs">
+              <form onsubmit="adminUpdateBankInfo(event)" class="rounded-2xl border border-orange-500/30 bg-[#18181b] p-4 space-y-3">
+                <h4 class="font-bold text-orange-400">Cập nhật Tài khoản Ngân hàng, QR &amp; PayPal (Chỉ Owner Admin)</h4>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div>
+                    <label class="mb-1 block text-zinc-400">Tên ngân hàng</label>
+                    <input id="admBankName" type="text" required value="${escapeHtml(appState.bankInfo.bankName)}" class="w-full rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-zinc-400">Số tài khoản</label>
+                    <input id="admBankAcc" type="text" required value="${escapeHtml(appState.bankInfo.accountNumber)}" class="w-full rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-zinc-400">Chủ tài khoản</label>
+                    <input id="admBankHolder" type="text" required value="${escapeHtml(appState.bankInfo.accountHolder)}" class="w-full rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="mb-1 block text-zinc-400">Email nhận PayPal</label>
+                    <input id="admPaypalEmail" type="email" required value="${escapeHtml(appState.bankInfo.paypalEmail || OWNER_CONFIG.paypalId)}" class="w-full rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-zinc-400">PayPal.Me Handle</label>
+                    <input id="admPaypalHandle" type="text" required value="${escapeHtml(appState.bankInfo.paypalHandle || OWNER_CONFIG.paypalHandle)}" class="w-full rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-white" />
+                  </div>
+                </div>
+                <button type="submit" class="rounded-xl bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600">
+                  Lưu cấu hình Thanh toán
+                </button>
+              </form>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+                <div>
+                  <p class="font-bold text-white">Khôi phục dữ liệu mặc định ban đầu</p>
+                  <p class="text-zinc-400">Đặt lại 3 sản phẩm gốc, mã khuyến mãi, tin nhắn mẫu và thông số hệ thống.</p>
+                </div>
+                <button onclick="resetAllDefaultData()" class="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 font-bold text-rose-300 hover:bg-rose-500/20">
+                  Reset dữ liệu
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const html = `
+        <div class="space-y-4">
+          ${roleBanner}
+          <div class="flex flex-wrap gap-2 border-b border-zinc-800 pb-3">
+            ${tabs.map(t => `
+              <button onclick="openAdminDashboard('${t.id}')" class="rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                activeTab === t.id ? 'bg-orange-500 text-white' : 'bg-[#18181b] text-zinc-400 hover:text-white'
+              }">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+          <div>${tabContent}</div>
+        </div>
+      `;
+
+      openModal(ownerMode ? 'Bảng điều khiển Quản trị (Owner Admin)' : 'Cổng làm việc Cộng sự (Working Member)', html);
+    }
+
+    function staffOrAdminReplyMessage(e, msgId) {
+      e.preventDefault();
+      if (!canAccessStaffOrAdminPortal()) {
+        showToast('Bạn không có quyền phản hồi tin nhắn.', 'error');
+        return;
+      }
+      const replyText = document.getElementById(`replyInput-${msgId}`)?.value.trim();
+      if (!replyText) return;
+
+      const msg = (appState.messages || []).find(m => m.id === msgId);
+      if (!msg) return;
+
+      msg.reply = replyText;
+      msg.status = 'Đã trả lời';
+      msg.repliedBy = `${appState.currentUser.name} (${isOwnerAdmin() ? 'Owner' : 'Working Member'})`;
+      msg.repliedAt = new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+
+      saveState();
+      openAdminDashboard('messages');
+      showToast(`Đã gửi phản hồi cho ${msg.senderName}!`);
+    }
+
+    function ownerAddOrPromoteStaff(e) {
+      e.preventDefault();
+      if (!isOwnerAdmin()) {
+        showToast(`Chỉ ${OWNER_CONFIG.email} mới có quyền thêm/phân quyền Working Member.`, 'error');
+        return;
+      }
+      const name = document.getElementById('staffNameInput').value.trim();
+      const email = document.getElementById('staffEmailInput').value.trim().toLowerCase();
+      const specialty = document.getElementById('staffSpecialtyInput').value.trim() || 'Hỗ trợ khách hàng & Phản hồi tin nhắn';
+
+      if (email === OWNER_CONFIG.email.toLowerCase()) {
+        showToast('Email này đã là Owner Admin.', 'info');
+        return;
+      }
+
+      if (!Array.isArray(appState.accounts)) appState.accounts = [];
+      const idx = appState.accounts.findIndex(a => a.email.toLowerCase() === email);
+      if (idx >= 0) {
+        appState.accounts[idx].name = name;
+        appState.accounts[idx].role = 'staff';
+        appState.accounts[idx].active = true;
+      } else {
+        appState.accounts.push({
+          id: 'acc-staff-' + Date.now(),
+          name,
+          email,
+          role: 'staff',
+          points: 600,
+          active: true
+        });
+      }
+
+      // Đồng bộ hiển thị trên thẻ đội ngũ công khai nếu chưa có
+      const memberIdx = appState.members.findIndex(m => m.email.toLowerCase() === email);
+      if (memberIdx >= 0) {
+        appState.members[memberIdx].name = name;
+        appState.members[memberIdx].role = 'Working Member (Cộng sự)';
+        appState.members[memberIdx].specialty = specialty;
+      } else {
+        appState.members.push({
+          id: 'mem-' + Date.now(),
+          name,
+          role: 'Working Member (Cộng sự)',
+          email,
+          phone: OWNER_CONFIG.phone,
+          points: 600,
+          specialty
+        });
+      }
+
+      saveState();
+      renderMembersAndAddresses();
+      openAdminDashboard('team');
+      showToast(`Đã cấp quyền Working Member cho ${name} (${email})!`);
+    }
+
+    function ownerToggleStaffRole(accId) {
+      if (!isOwnerAdmin()) {
+        showToast(`Chỉ ${OWNER_CONFIG.email} mới có quyền thay đổi vai trò thành viên.`, 'error');
+        return;
+      }
+      const acc = (appState.accounts || []).find(a => a.id === accId);
+      if (!acc) return;
+      acc.role = acc.role === 'staff' ? 'customer' : 'staff';
+      saveState();
+      openAdminDashboard('team');
+      showToast(`Đã cập nhật ${acc.name} thành ${acc.role === 'staff' ? 'Working Member' : 'Customer'}.`);
+    }
+
+    function ownerRemoveAccount(accId) {
+      if (!isOwnerAdmin()) {
+        showToast(`Chỉ ${OWNER_CONFIG.email} mới có quyền xóa tài khoản.`, 'error');
+        return;
+      }
+      appState.accounts = (appState.accounts || []).filter(a => a.id !== accId);
+      saveState();
+      openAdminDashboard('team');
+      showToast('Đã xóa tài khoản khỏi danh sách.', 'info');
+    }
+
+    function adminAddProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('newProdName').value.trim();
+      const category = document.getElementById('newProdCat').value;
+      const price = Number(document.getElementById('newProdPrice').value);
+      const weight = document.getElementById('newProdWeight').value.trim() || 'Chính hãng 100%';
+      const image = document.getElementById('newProdImage').value.trim() || 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=800&q=80';
+      const description = document.getElementById('newProdDesc').value.trim() || 'Supplement thể hình chính hãng phân phối bởi Platinumsupplements.asia.';
+
+      appState.products.push({
+        id: 'prod-' + Date.now(),
+        name,
+        category,
+        price,
+        originalPrice: Math.round(price * 1.15),
+        weight,
+        stock: 25,
+        image,
+        description
+      });
+      saveState();
+      renderCategoryBar();
+      renderProducts();
+      openAdminDashboard('products');
+      showToast(`Đã thêm sản phẩm "${name}"!`);
+    }
+
+    function adminQuickPriceBump(id, delta) {
+      const prod = appState.products.find(p => p.id === id);
+      if (!prod) return;
+      prod.price += delta;
+      saveState();
+      renderProducts();
+      openAdminDashboard('products');
+      showToast(`Đã cập nhật giá ${prod.name}: ${formatVnd(prod.price)}`);
+    }
+
+    function adminDeleteProduct(id) {
+      appState.products = appState.products.filter(p => p.id !== id);
+      saveState();
+      renderCategoryBar();
+      renderProducts();
+      openAdminDashboard('products');
+      showToast('Đã xóa sản phẩm.', 'info');
+    }
+
+    function adminChangeOrderStatus(orderId, status) {
+      const order = appState.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = status;
+      saveState();
+      showToast(`Đơn ${orderId} → ${status}`);
+    }
+
+    function adminAddPromo(e) {
+      e.preventDefault();
+      const code = document.getElementById('newPromoCode').value.trim().toUpperCase();
+      const type = document.getElementById('newPromoType').value;
+      const value = Number(document.getElementById('newPromoVal').value);
+
+      appState.promos.unshift({
+        code,
+        type,
+        value,
+        minOrder: 0,
+        description: type === 'percent' ? `Giảm ${value}% tổng giá trị đơn hàng` : `Giảm trực tiếp ${formatVnd(value)}`,
+        active: true
+      });
+      saveState();
+      renderPromos();
+      openAdminDashboard('promos');
+      showToast(`Đã tạo mã khuyến mãi ${code}`);
+    }
+
+    function adminDeletePromo(code) {
+      appState.promos = appState.promos.filter(p => p.code !== code);
+      saveState();
+      renderPromos();
+      openAdminDashboard('promos');
+      showToast(`Đã xóa mã ${code}`, 'info');
+    }
+
+    function adminUpdateBankInfo(e) {
+      e.preventDefault();
+      // Kiểm tra nghiêm ngặt: CHỈ Owner Admin ('platinumsupplement2@gmail.com') mới được phép cập nhật Thanh toán
+      if (!isOwnerAdmin() || appState.currentUser?.email?.toLowerCase() !== OWNER_CONFIG.email.toLowerCase()) {
+        showToast(`Từ chối thao tác: Chỉ ${OWNER_CONFIG.email} mới được phép thay đổi cấu hình Thanh toán!`, 'error');
+        openAdminDashboard('payment');
+        return;
+      }
+
+      const bankName = document.getElementById('admBankName').value.trim();
+      const accountNumber = document.getElementById('admBankAcc').value.trim();
+      const accountHolder = document.getElementById('admBankHolder').value.trim().toUpperCase();
+      const paypalEmail = document.getElementById('admPaypalEmail')?.value.trim() || OWNER_CONFIG.paypalId;
+      const paypalHandle = document.getElementById('admPaypalHandle')?.value.trim() || OWNER_CONFIG.paypalHandle;
+
+      appState.bankInfo = {
+        ...appState.bankInfo,
+        bankName,
+        accountNumber,
+        accountHolder,
+        paypalEmail,
+        paypalHandle,
+        qrDataUrl: generateDefaultQrSvg(bankName.slice(0, 6).toUpperCase(), accountNumber, accountHolder)
+      };
+      saveState();
+      openAdminDashboard('payment');
+      showToast('Đã cập nhật cấu hình Ngân hàng, QR & PayPal thành công!');
+    }
+
+    function resetAllDefaultData() {
+      if (!isOwnerAdmin()) {
+        showToast(`Chỉ ${OWNER_CONFIG.email} mới có quyền reset dữ liệu hệ thống.`, 'error');
+        return;
+      }
+      const currentUser = appState.currentUser;
+      appState = createDefaultState();
+      appState.currentUser = currentUser;
+      saveState();
+      renderCategoryBar();
+      renderProducts();
+      renderPromos();
+      renderMembersAndAddresses();
+      updateHeaderAuthAndCartUI();
+      openAdminDashboard('overview');
+      showToast('Đã khôi phục dữ liệu mặc định!', 'info');
+    }
+
+    // =========================================================================
+    // 8. MODAL LIÊN HỆ ĐỘI NGŨ & THÔNG TIN CHÍNH SÁCH
+    // =========================================================================
+    function openContactTeamModal(targetMember = 'Đội ngũ Platinum Supplements') {
+      openModal(`Liên hệ hỗ trợ — ${escapeHtml(targetMember)}`, `
+        <form onsubmit="submitContactForm(event, '${escapeHtml(targetMember)}')" class="space-y-4">
+          <p class="text-xs text-zinc-400">
+            Tin nhắn của bạn sẽ được lưu vào hộp thư hỗ trợ để <strong>Owner Admin</strong> và <strong>Working Member</strong> phản hồi trực tiếp, đồng thời gửi tới <strong>${OWNER_CONFIG.primaryEmail}</strong>.
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400">Họ tên của bạn *</label>
+              <input id="cntName" type="text" required value="${escapeHtml(appState.currentUser?.name || '')}" placeholder="Nhập họ tên..." class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs text-white focus:border-orange-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400">Số điện thoại / Zalo *</label>
+              <input id="cntPhone" type="tel" required placeholder="09xx xxx xxx" class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs text-white focus:border-orange-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-zinc-400">Email liên hệ</label>
+            <input id="cntEmail" type="email" value="${escapeHtml(appState.currentUser?.email || '')}" placeholder="email@example.com" class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs text-white focus:border-orange-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-zinc-400">Nội dung cần tư vấn *</label>
+            <textarea id="cntMsg" rows="3" required placeholder="Ví dụ: Mình cao 1m72 nặng 60kg muốn tư vấn combo tăng cơ tăng cân..." class="w-full rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs text-white focus:border-orange-500 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="btn-ember-glow w-full rounded-xl bg-orange-500 py-3 text-xs sm:text-sm font-bold text-white hover:bg-orange-600">
+            Gửi yêu cầu tư vấn ngay
+          </button>
+        </form>
+      `);
+    }
+
+    function submitContactForm(e, targetMember) {
+      e.preventDefault();
+      const name = document.getElementById('cntName').value.trim();
+      const phone = document.getElementById('cntPhone').value.trim();
+      const email = document.getElementById('cntEmail')?.value.trim() || '';
+      const content = document.getElementById('cntMsg').value.trim();
+
+      if (!Array.isArray(appState.messages)) appState.messages = [];
+      appState.messages.unshift({
+        id: 'MSG-' + String(Date.now()).slice(-4),
+        date: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
+        senderName: name,
+        phone,
+        email,
+        targetMember,
+        subject: `Yêu cầu tư vấn gửi tới ${targetMember}`,
+        content,
+        status: 'Chưa trả lời',
+        reply: '',
+        repliedBy: '',
+        repliedAt: ''
+      });
+      saveState();
+      closeModal();
+      showToast(`Đã gửi lời nhắn của ${name} tới ${targetMember}! Đội ngũ sẽ sớm phản hồi.`);
+    }
+
+    function showInfoModal(title, content) {
+      openModal(title, `
+        <div class="space-y-4 text-xs sm:text-sm leading-relaxed text-zinc-300">
+          <p>${escapeHtml(content)}</p>
+          <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 text-xs text-zinc-400">
+            Cần hỗ trợ khẩn cấp? Gọi ngay Hotline <strong class="text-orange-400">+840833950899</strong> hoặc nhắn tin qua <strong>Chat Platinum AI</strong> góc dưới màn hình.
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 9. ĐIỀU KHIỂN MODAL CHUNG & CHATBOT AI TƯ VẤN
+    // =========================================================================
+    function openModal(title, bodyHtml) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      if (!backdrop || !titleEl || !bodyEl) return;
+
+      titleEl.textContent = title;
+      bodyEl.innerHTML = bodyHtml;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    // Đóng modal khi bấm ra vùng nền tối bên ngoài
+    document.getElementById('modalBackdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    // Logic Chatbot AI
+    function openChatbot(show) {
+      const win = document.getElementById('chatbotWindow');
+      const toggleBtn = document.getElementById('chatbotToggleBtn');
+      if (!win || !toggleBtn) return;
+
+      if (show) {
+        win.classList.remove('hidden');
+        toggleBtn.classList.add('hidden');
+        const msgBox = document.getElementById('chatbotMessages');
+        if (msgBox && msgBox.children.length === 0) {
+          appendChatMessage('bot', 'Xin chào! Mình là trợ lý AI của Platinum Supplements. Bạn cần tư vấn tăng cơ, tăng cân, mã giảm giá PLATINUM10 hay giao nhanh 4h?');
+        }
+      } else {
+        win.classList.add('hidden');
+        toggleBtn.classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function appendChatMessage(sender, text) {
+      const box = document.getElementById('chatbotMessages');
+      if (!box) return;
+      const isUser = sender === 'user';
+      const bubble = document.createElement('div');
+      bubble.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+      bubble.innerHTML = `
+        <div class="max-w-[84%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
+          isUser
+            ? 'bg-orange-500 text-white font-medium'
+            : 'border border-zinc-800 bg-[#18181b] text-zinc-200'
+        }">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      box.appendChild(bubble);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateBotReply(userText) {
+      const q = userText.toLowerCase();
+      if (q.includes('whey') || q.includes('tăng cơ') || q.includes('giảm mỡ')) {
+        return 'Để tăng cơ nạc tối ưu, bạn nên chọn Rule 1 Whey Blend (1.650.000đ - 24g Protein/muỗng) kết hợp Creatine Monohydrate (490.000đ) để tăng sức mạnh đẩy tạ!';
+      }
+      if (q.includes('mass') || q.includes('tăng cân') || q.includes('gầy')) {
+        return 'Nếu bạn thuộc tạng người gầy khó tăng cân, Mutant Mass Extreme 2500 (1.990.000đ - 1270 Kcal/khẩu phần) là lựa chọn hiệu quả nhất.';
+      }
+      if (q.includes('4h') || q.includes('giao') || q.includes('ship')) {
+        return 'Platinum Supplements hỗ trợ giao hàng siêu tốc trong 4h tại nội thành Hải Phòng, Hà Nội và TP.HCM. Các tỉnh khác giao từ 2-4 ngày và được kiểm tra hàng trước khi thanh toán.';
+      }
+      if (q.includes('paypal') || q.includes('qr') || q.includes('thanh toán') || q.includes('tỷ giá')) {
+        return `Shop hỗ trợ QR Ngân hàng (${appState.bankInfo.bankName}), COD và PayPal (${OWNER_CONFIG.paypalHandle}) với tỷ giá cập nhật mỗi 60s (hiện tại 1 USD = ${formatVnd(appState.exchangeRate)}).`;
+      }
+      if (q.includes('mã') || q.includes('giảm giá') || q.includes('khuyến mãi')) {
+        return 'Bạn có thể nhập mã PLATINUM10 để giảm 10% đơn đầu tiên, FREESHIP4H giảm 30.000đ hoặc TITAN50K giảm 50.000đ cho đơn từ 1.000.000đ!';
+      }
+      return 'Cảm ơn bạn đã nhắn tin! Bạn có thể bấm nút "Mua ngay" trên từng sản phẩm để đặt hàng nhanh hoặc gọi trực tiếp Hotline +840833950899 để được HLV tư vấn 1-1 nhé.';
+    }
+
+    function sendQuickChat(text) {
+      appendChatMessage('user', text);
+      setTimeout(() => appendChatMessage('bot', generateBotReply(text)), 320);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatbotInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendChatMessage('user', text);
+      setTimeout(() => appendChatMessage('bot', generateBotReply(text)), 350);
+    }
+
+    // =========================================================================
+    // 10. KHỞI CHẠY ỨNG DỤNG KHI TRANG TẢI XONG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryBar();
+      renderProducts();
+      renderPromos();
+      renderMembersAndAddresses();
+      updateHeaderAuthAndCartUI();
+      startRateCountdown();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
